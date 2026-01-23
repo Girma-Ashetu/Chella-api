@@ -1,7 +1,8 @@
 import { Prop, Schema ,SchemaFactory} from "@nestjs/mongoose";
 import { Document } from "mongoose";
 import { Types } from "mongoose";
-import { User } from "src/users/schemas/users.schema";
+import { User } from "../../users/schemas/users.schema";
+
 @Schema({ timestamps: true })
 export class Referral extends Document { //extends Document means each instacne of referral  repersents a mangodb document
                                         //it built mangoose method like .save(), .toObject()...

@@ -1,6 +1,6 @@
 import { Controller, Get, Req } from "@nestjs/common";
 import { ReferralService } from "../services/referrals.services";
-import { JwtAuthGuard } from "src/commons/guards/jwt.auth.guards";
+import { JwtAuthGuard } from "../../commons/guards/jwt.auth.guards";
 
 @Controller('referrals')
 export class ReferralController{

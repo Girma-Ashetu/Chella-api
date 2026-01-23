@@ -1,3 +1,4 @@
+import { CommonUtils } from "../../commons/Util";
 import { BadGatewayException, BadRequestException, Injectable } from "@nestjs/common";
 import { CreateUserDto, UpdateUserDto, userLoginDto } from "../dtos/users.dto";
 import { Model } from "mongoose";
@@ -5,9 +6,8 @@ import * as bcrypt from 'bcrypt';
 import { InjectModel } from "@nestjs/mongoose";
 import { User } from "../schemas/users.schema";
 import { UserResponse } from "../responses/users.responses";
-import { CommonUtils } from "src/commons/Util";
 import { access } from "fs";
-import { ReferralService } from "src/referrals/services/referrals.services";
+import { ReferralService } from '../../referrals/services/referrals.services';
 
 @Injectable()
 export class UserService{
@@ -178,6 +178,7 @@ id: user._id.toString(),
       amount: user.amount,
       totalEarned: user.totalEarned,
       totalReferred: user.totalReferred,
+      password:user.password,
 }))
 return userResponse;
   }
@@ -225,7 +226,21 @@ async getMyReferralCode(currentUser){
   return userResponse;
 
 }
-    }
+
+        async addTaskRewardToUser(currentUserId:string,rewardAmount:number){
+
+        const user = await this.userModel.findById(currentUserId);
+        if(!user){
+          throw new BadRequestException("user not found");
+
+        }
+        user.totalEarned+=rewardAmount;
+        await user.save();
+
+        }
+
+
+        }
 
 
     

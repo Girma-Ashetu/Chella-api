@@ -3,8 +3,8 @@ import { UsersController } from './controllers/users.controllers';
 import { UserService } from './services/users.services';
 import { MongooseModule } from '@nestjs/mongoose';
 import { User, userSchema } from './schemas/users.schema';
-import { ReferralService } from 'src/referrals/services/referrals.services';
-import { Referral, referralSchema } from 'src/referrals/schema/referrals.schema';
+import { Referral, referralSchema } from '../referrals/schema/referrals.schema';
+import { ReferralService } from '../referrals/services/referrals.services';
 
 @Module({
     imports:[

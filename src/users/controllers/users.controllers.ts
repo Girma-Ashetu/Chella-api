@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import { UserService } from '../services/users.services';
 import { CreateUserDto, UpdateUserDto, userLoginDto } from '../dtos/users.dto';
 import { get } from 'mongoose';
-import { JwtAuthGuard } from 'src/commons/guards/jwt.auth.guards';
+import { JwtAuthGuard } from '../../commons/guards/jwt.auth.guards';
 
 @Controller('users')
 export class UsersController {

@@ -5,11 +5,11 @@ import { UsersModule } from './users/users.module';
 import { ReferralsModule } from './referrals/referrals.module';
 import { TasksModule } from './tasks/tasks.module';
 import { TransactionsModule } from './transactions/transactions.module';
-import { ExchangeRateModule } from './exchange-rate/exchange-rate.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ConditionalModule } from '@nestjs/config';
 import { ConfigModule } from '@nestjs/config';
 import { JwtStrategy } from './commons/guards/jwt.strategy';
+import { ExchangeRatesModule } from './exchange-rate/exchange-rate.module';
 
 @Module({
   imports: [
@@ -19,7 +19,7 @@ import { JwtStrategy } from './commons/guards/jwt.strategy';
   }),
 
     MongooseModule.forRoot(process.env.MONGO_URI || ""),
-    UsersModule, ReferralsModule, TasksModule, TransactionsModule, ExchangeRateModule],
+    UsersModule, ReferralsModule, TasksModule, TransactionsModule, ExchangeRatesModule],
   controllers: [AppController],
   providers: [AppService,
     JwtStrategy

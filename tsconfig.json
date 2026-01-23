@@ -10,10 +10,19 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
+
+
+    "compilerOptions": {
+    "baseUrl": "./", 
+    "paths": {
+      "src/*": ["src/*"]
+    },
+  },
+
+
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
